@@ -9,6 +9,7 @@ import About from "./pages/About.jsx";
 import Requests from "./pages/Requests.jsx";
 import RequestDetails from "./components/RequestDetails.jsx";
 import RequestForm from "./components/RequestForm.jsx";
+import Login from "./pages/auth/Login.jsx";
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,10 @@ const router = createBrowserRouter([
       { path: "request-details/:id", Component: RequestDetails },
       { path: "request-form", Component: RequestForm },
     ],
+  },
+  {
+    path: "/login",
+    Component: Login,
   },
 ]);
 

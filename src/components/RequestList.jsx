@@ -9,42 +9,14 @@ import Paper from "@mui/material/Paper";
 import { Button } from "@mui/material";
 import { Link } from "react-router";
 
-function createData(id, name, email, category, message) {
-  return { id, name, email, category, message };
-}
-
-const rows = [
-  createData(
-    2021,
-    "John Doe",
-    "cautor3@gmail.com",
-    "document request",
-    "Need a copy of my TOR"
-  ),
-  createData(
-    2001,
-    "John Michael",
-    "john123@gmail.com",
-    "technical assistance",
-    "Need help with my account"
-  ),
-  createData(
-    2019,
-    "Kyle Reyes",
-    "kyle.reyes@gmail.com",
-    "library inquiries",
-    "Need to reserve a book"
-  ),
-  createData(
-    2018,
-    "Jane Smith",
-    "jane.smith@gmail.com",
-    "document request",
-    "Need a copy of my transcript"
-  ),
-];
-
 const RequestList = () => {
+  const [services, setServices] = React.useState([]);
+
+  const getServicesLS = () => {
+    const storedServices = JSON.parse(localStorage.getItem("services")) || [];
+    setServices(storedServices);
+  };
+
   const getData = async () => {
     try {
       const response = await fetch(
@@ -59,33 +31,40 @@ const RequestList = () => {
 
   React.useEffect(() => {
     getData();
+    getServicesLS();
   }, []);
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (user?.role !== "admin") {
+    window.location.href = "/";
+  }
 
   return (
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
         <TableHead>
           <TableRow>
-            <TableCell>ID (#student id)</TableCell>
+            <TableCell align="right">ID</TableCell>
             <TableCell align="right">Name</TableCell>
             <TableCell align="right">Email</TableCell>
             <TableCell align="right">Category</TableCell>
             <TableCell align="right">Messages</TableCell>
+            <TableCell align="right">Status</TableCell>
             <TableCell align="right">Actions</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row) => (
+          {services.map((row) => (
             <TableRow
               key={row.name}
               sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
             >
-              <TableCell component="th" scope="row">
-                {row.id}
-              </TableCell>
+              <TableCell align="right">{row.id}</TableCell>
               <TableCell align="right">{row.name}</TableCell>
               <TableCell align="right">{row.email}</TableCell>
               <TableCell align="right">{row.category}</TableCell>
+              <TableCell align="right">{row.status}</TableCell>
               <TableCell align="right">{row.message}</TableCell>
               <TableCell align="right">
                 <Link to={`/request-details/${row.id}`}>
