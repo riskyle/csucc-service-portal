@@ -57,15 +57,15 @@ const RequestList = () => {
         <TableBody>
           {services.map((row) => (
             <TableRow
-              key={row.name}
+              key={row.id}
               sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
             >
               <TableCell align="right">{row.id}</TableCell>
               <TableCell align="right">{row.name}</TableCell>
               <TableCell align="right">{row.email}</TableCell>
               <TableCell align="right">{row.category}</TableCell>
-              <TableCell align="right">{row.status}</TableCell>
               <TableCell align="right">{row.message}</TableCell>
+              <TableCell align="right">{row.status}</TableCell>
               <TableCell align="right">
                 <Link to={`/request-details/${row.id}`}>
                   <Button variant="contained" color="primary">

@@ -8,10 +8,13 @@ import {
   Button,
 } from "@mui/material";
 import React from "react";
+import { useNavigate } from "react-router";
 
 const Login = () => {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
+
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -33,9 +36,7 @@ const Login = () => {
           password: "admin123",
         })
       );
-      window.location.href = "/";
-    } else {
-      alert("Login failed!");
+      navigate("/");
     }
 
     if (email === user_email && password === user_password) {
@@ -49,9 +50,7 @@ const Login = () => {
           password: "user123",
         })
       );
-      window.location.href = "/";
-    } else {
-      alert("Login failed!");
+      navigate("/");
     }
   };
 

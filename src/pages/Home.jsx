@@ -39,8 +39,6 @@ const Home = () => {
     setName("");
     setEmail("");
     setMessage("");
-
-    navigate("/requests");
   };
 
   return (
@@ -69,15 +67,22 @@ const Home = () => {
               <FormControl fullWidth>
                 <InputLabel id="demo-simple-select-label">Category</InputLabel>
                 <Select
+                  sx={{ textAlign: "left" }}
                   labelId="demo-simple-select-label"
                   id="demo-simple-select"
                   value={category}
                   label="Category"
                   onChange={handleChange}
                 >
-                  <MenuItem value={10}>document request</MenuItem>
-                  <MenuItem value={20}>technical assistance</MenuItem>
-                  <MenuItem value={30}>library inquiries</MenuItem>
+                  <MenuItem value={"document request"}>
+                    document request
+                  </MenuItem>
+                  <MenuItem value={"technical assistance"}>
+                    technical assistance
+                  </MenuItem>
+                  <MenuItem value={"library inquiries"}>
+                    library inquiries
+                  </MenuItem>
                 </Select>
               </FormControl>
 
