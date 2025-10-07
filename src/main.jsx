@@ -10,6 +10,7 @@ import Requests from "./pages/Requests.jsx";
 import RequestDetails from "./components/RequestDetails.jsx";
 import RequestForm from "./components/RequestForm.jsx";
 import Login from "./pages/auth/Login.jsx";
+import GuestLayout from "./layouts/GuestLayout.jsx";
 
 const router = createBrowserRouter([
   {
@@ -24,8 +25,9 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: "/auth/login",
-    Component: Login,
+    path: "auth",
+    Component: GuestLayout,
+    children: [{ path: "login", Component: Login }],
   },
 ]);
 

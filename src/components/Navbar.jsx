@@ -14,7 +14,7 @@ const Navbar = () => {
   const logout = (e) => {
     e.preventDefault();
     localStorage.removeItem("user");
-    navigate("/login");
+    navigate("/auth/login");
   };
 
   return (
