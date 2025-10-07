@@ -2,12 +2,12 @@ import { Outlet } from "react-router";
 import Navbar from "../components/Navbar";
 
 const RootLayout = () => {
-  const user = localStorage.getItem("user");
-  const isAuthenticated = !!user;
+  //   const user = localStorage.getItem("user");
+  //   const isAuthenticated = !!user;
 
-  if (!isAuthenticated || user === "undefined") {
-    window.location.href = "/login";
-  }
+  //   if (!isAuthenticated || user === "undefined") {
+  //     window.location.href = "/login";
+  //   }
 
   return (
     <>
